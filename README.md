@@ -40,13 +40,20 @@ python dijkstra/dijkstra.py --help
 You can also build a Docker image:
 
 ```sh
-docker build -t dijkstra:latest dijkstra
+./scripts/script-docker-create.sh
+```
+
+To also publish `kaizten/dijkstra:latest` to Docker Hub, authenticate with
+`docker login` and run:
+
+```sh
+./scripts/script-docker-create.sh -y
 ```
 
 Run the image by passing the same arguments you would pass to `dijkstra.py`:
 
 ```sh
-docker run --rm -v "$PWD/dijkstra/examples:/data:ro" dijkstra:latest --graph /data/graph.json --source A
+docker run --rm -v "$PWD/dijkstra/examples:/data:ro" kaizten/dijkstra:latest --graph /data/graph.json --source A
 ```
 
 ## How to use
