@@ -53,7 +53,7 @@ To also publish `kaizten/dijkstra:latest` to Docker Hub, authenticate with
 Run the image by passing the same arguments you would pass to `dijkstra.py`:
 
 ```sh
-docker run --rm -v "$PWD/dijkstra/examples:/data:ro" kaizten/dijkstra:latest --graph /data/graph.json --source A
+docker run --rm -v "$PWD/datasets:/data:ro" kaizten/dijkstra:latest --graph /data/graph.json --source A
 ```
 
 ## How to use
@@ -88,17 +88,17 @@ Output format:
 
 ## Examples
 
-The sample graph is included at `dijkstra/examples/graph.json`. From the repository
+The sample graph is included at `datasets/graph.json`. From the repository
 root, run it directly with:
 
 ```sh
-python3 dijkstra/dijkstra.py --graph dijkstra/examples/graph.json --source A
+python3 dijkstra/dijkstra.py --graph datasets/graph.json --source A
 ```
 
 Create a graph file:
 
 ```sh
-cat > graph.json <<'JSON'
+cat > datasets/graph.json <<'JSON'
 {
   "A": {"B": 4, "C": 2},
   "B": {"C": 5, "D": 10},
@@ -112,13 +112,13 @@ JSON
 Run Dijkstra from node `A` using a local path:
 
 ```sh
-python3 dijkstra/dijkstra.py --graph graph.json --source A
+python3 dijkstra/dijkstra.py --graph datasets/graph.json --source A
 ```
 
 Run the same graph using a `file://` URI:
 
 ```sh
-python3 dijkstra/dijkstra.py --graph file://"$PWD"/graph.json --source A
+python3 dijkstra/dijkstra.py --graph file://"$PWD"/datasets/graph.json --source A
 ```
 
 Example output:

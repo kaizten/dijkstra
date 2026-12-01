@@ -64,7 +64,7 @@ operationName: string;
 }
 ```
 
-A copy is available at `examples/dijkstra-output.json`.
+A copy is available at `../datasets/dijkstra-output.json`.
 
 ## Build the plugin
 
@@ -72,6 +72,9 @@ Requirements:
 
 - Node.js 20.19.0 or newer.
 - Yarn 1.x.
+
+Run the commands below from `dijkstra-kentaro-plugin/`. Sample data is shared
+in the repository-root `datasets/` folder.
 
 Install dependencies and build:
 
@@ -144,7 +147,7 @@ curl --fail-with-body --request POST \
   "$KAIZTEN_TASK_URL/v1/operations" \
   --header "Authorization: Bearer $KAIZTENTASKTOKEN" \
   --header 'Content-Type: application/json' \
-  --data @examples/register-operation.json
+  --data @../scripts/register-operation.json
 ```
 
 The request body is:
@@ -166,7 +169,7 @@ Creating an operation requires an administrator account.
 
 ## Register the graph dataset
 
-An example graph is included in `examples/graph.json`:
+An example graph is included in `../datasets/graph.json`:
 
 ```json
 {
@@ -193,7 +196,7 @@ DATASET_ID=$(curl --fail-with-body --silent --request POST \
   "$KAIZTEN_TASK_URL/v1/datasets/dataset/$FOLDER_NAME" \
   --header "Authorization: Bearer $KAIZTENTASKTOKEN" \
   --form 'request={"name":"dijkstra-graph","labels":["graph","dijkstra"],"description":"Example directed weighted graph"};type=application/json' \
-  --form 'file=@examples/graph.json;type=application/json' \
+  --form 'file=@../datasets/graph.json;type=application/json' \
   | jq --raw-output '.id')
 ```
 
@@ -271,15 +274,14 @@ For the sample graph and source node `A`, the visualizer shows approximately:
 
 ## Project structure
 
+Shared sample files live in `../datasets/`; the operation registration body is
+`../scripts/register-operation.json`.
+
 ```text
 .
 ├── .github/
 │   └── workflows/
 │       └── publish-package.yml
-├── examples/
-│   ├── dijkstra-output.json
-│   ├── graph.json
-│   └── register-operation.json
 ├── src/
 │   └── main.ts
 ├── .gitignore
